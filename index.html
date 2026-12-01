@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>A-Frame + AR.js</title>
+
+	<!-- 外部のJavaScriptファイルを読み込むためインターネットに接続されている必要があります -->
+	<script src="aframe.min.js"></script>
+	<script src="aframe-ar.js"></script>
+</head>
+
+<body style="margin:0px; overflow:hidden;">
+
+
+<!-- A-Frameのシーンの設定（マーカーとして3x3のパターンを利用する） -->
+<a-scene embedded arjs='debugUIEnabled:false; detectionMode:mono_and_matrix; matrixCodeType:3x3;'>
+
+
+	<!-- モデルの形状、材質ファイルを指定（ここで指定した[id]を[a-obj-model]の[src]と[mtl]に指定） -->
+	<!-- mtlファイルがない場合はサンプル[squirrel.mtl]のままにしておくと白いモデルで表示されます -->
+
+	<a-assets>
+		<a-asset-item id="obj_001" src="squirrel.obj"></a-asset-item>
+		<a-asset-item id="mtl_001" src="squirrel.mtl"></a-asset-item>
+	</a-assets>
+
+	<!-- マーカーとモデルの紐づけ（[a-marker]の[value]はマーカーID） -->
+	<a-marker type='barcode' value='0'>
+		<!-- モデルの配置（位置、角度、大きさの指定も可能） -->
+		<!-- マーカーの1辺＝1mmとして重畳されるため、1mm/マーカーの1辺(mm単位)をscaleに指定すると実サイズで重畳されます -->
+		<a-obj-model position="0 0 0" rotation="0 0 0" scale="1 1 1" src="#obj_001" mtl="#mtl_001"></a-obj-model>
+	</a-marker>
+
+
+	<!-- ARのカメラ用の設定 -->	
+	<a-entity camera></a-entity>
+
+</a-scene>
+
+
+</body>
+</html>

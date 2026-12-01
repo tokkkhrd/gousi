@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>A-Frame</title>
+
+	<!-- 外部のJavaScriptファイルを読み込むためインターネットに接続されている必要があります -->
+	<script src="aframe.min.js"></script>
+
+	<script>
+		var camea;
+		// [distance]の値を変更すると中央の物体とカメラの間の距離が変化します
+		var distance = 5;
+
+		var model;
+		var theata = 0;
+
+		var taimer;
+		var delay = 1000 / 30;
+
+		window.onload = function()
+		{
+			camera = document.getElementById("camera-wrapper");
+			camera.setAttribute("position", "0 0 " + distance);
+
+			model = document.getElementById("model");
+
+			timer = setInterval(function()
+			{
+				theata++;
+				model.setAttribute("rotation","0 " + theata + " 0");
+			}, delay);
+		}
+	</script>
+</head>
+
+<body style="margin:0px; overflow:hidden;">
+
+<!-- A-Frameのシーンの設定 -->	
+<a-scene>
+
+	<!-- Sky, Emvironment -->
+	<a-sky color="#ECECEC"></a-sky>
+
+
+	<!-- モデルの形状、材質ファイルを指定（ここで指定した[id]を[a-obj-model]の[src]と[mtl]に指定） -->
+	<!-- mtlファイルがない場合はサンプル[squirrel.mtl]のままにしておくと白いモデルで表示されます -->
+	<a-assets>
+		<a-asset-item id="obj_001" src="bousi.obj"></a-asset-item>
+		<a-asset-item id="mtl_001" src="bousi.mtl"></a-asset-item>
+	</a-assets>
+
+	<!-- モデルの配置 -->
+	<a-obj-model id="model" position="0 0 0" rotation="0 0 0" scale="1 1 1" src="#obj_001" mtl="#mtl_001"></a-obj-model>
+
+	<!-- カメラ -->
+	<a-entity id="camera-wrapper" rotation="0 0 0" position="0 0 0">
+		<a-camera id="camera" position="0 0 0" look-controls="enabled: false" wasd-controls="enabled: false">
+	</a-camera>
+</a-scene>
+
+</body>
+</html>
